@@ -1,0 +1,158 @@
+﻿@page "/register"
+@layout NonAuthLayout
+@using MudBlazor
+@using System.ComponentModel.DataAnnotations
+@using System.Threading.Tasks
+
+@rendermode InteractiveServer
+
+<div class="w-full max-w-md">
+    <MudCard Elevation="0" Class="rounded-2xl bg-white shadow-xl">
+        <MudCardContent Class="p-8">
+            <div class="mb-4 flex justify-center">
+                @* Using a user-centric icon *@
+                <MudIcon Icon="@Icons.Material.Filled.PersonAdd" Color="Color.Primary" Size="Size.Large" />
+            </div>
+
+            <MudText Typo="Typo.h5" Align="Align.Center" Class="mb-2 font-bold text-gray-800">Create Your Account</MudText>
+            <MudText Typo="Typo.body1" Align="Align.Center" Class="mb-8 text-gray-600">Get started by filling out the form below</MudText>
+
+            <MudForm @ref="_form" @bind-IsValid="_isFormValid">
+                <div class="space-y-6">
+                    <MudTextField T="string"
+                                  Label="Full Name"
+                                  Variant="Variant.Outlined"
+                                  Required="true"
+                                  RequiredError="Full name is required."
+                                  @bind-Value="_regInfo.FullName"
+                                  For="@(() => _regInfo.FullName)"
+                                  Adornment="Adornment.Start"
+                                  AdornmentIcon="@Icons.Material.Filled.Person" />
+
+                    <MudTextField T="string"
+                                  Label="Email"
+                                  Variant="Variant.Outlined"
+                                  Required="true"
+                                  RequiredError="Email is required."
+                                  Validation="@(new EmailAddressAttribute() { ErrorMessage = "Please enter a valid email address." })"
+                                  @bind-Value="_regInfo.Email"
+                                  For="@(() => _regInfo.Email)"
+                                  Adornment="Adornment.Start"
+                                  AdornmentIcon="@Icons.Material.Filled.Email" />
+
+                    <MudTextField T="string"
+                                  Label="Password"
+                                  Variant="Variant.Outlined"
+                                  Required="true"
+                                  RequiredError="Password is required."
+                                  @bind-Value="_regInfo.Password"
+                                  For="@(() => _regInfo.Password)"
+                                  InputType="_passwordInputType"
+                                  Adornment="Adornment.Start"
+                                  AdornmentIcon="@Icons.Material.Filled.VpnKey"
+                                  AdornmentAriaLabel="Toggle Password Visibility"
+                                  OnAdornmentClick="TogglePasswordVisibility" />
+
+                    <MudTextField T="string"
+                                  Label="Confirm Password"
+                                  Variant="Variant.Outlined"
+                                  Required="true"
+                                  RequiredError="Please confirm your password."
+                                  @bind-Value="_regInfo.ConfirmPassword"
+                                  For="@(() => _regInfo.ConfirmPassword)"
+                                  InputType="_confirmPasswordInputType"
+                                  Adornment="Adornment.Start"
+                                  AdornmentIcon="@Icons.Material.Filled.VpnKey"
+                                  AdornmentAriaLabel="Toggle Confirm Password Visibility"
+                                  OnAdornmentClick="ToggleConfirmPasswordVisibility" />
+                </div>
+                
+                @* Uses the exact same thematic styling as the login button *@
+                <MudButton ButtonType="ButtonType.Submit"
+                           Variant="Variant.Filled"
+                           Size="Size.Large"
+                           FullWidth="true"
+                           Class="mt-8 transform bg-gradient-to-r from-sky-500 to-rose-400 font-bold tracking-wider text-white shadow-lg shadow-rose-500/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-rose-500/60"
+                           Disabled="@_isProcessing"
+                           OnClick="SubmitAsync">
+                    @if (_isProcessing)
+                    {
+                        <MudProgressCircular Indeterminate="true" Size="Size.Small" />
+                        <span class="ml-2">Creating Account...</span>
+                    }
+                    else
+                    {
+                        <span>CREATE ACCOUNT</span>
+                    }
+                </MudButton>
+            </MudForm>
+        </MudCardContent>
+    </MudCard>
+
+    <div class="mt-6 text-center">
+        <MudText Typo="Typo.body2" Class="text-gray-700">
+            Already have an account? <MudLink Href="/login" class="font-semibold">Sign In</MudLink>
+        </MudText>
+    </div>
+</div>
+
+@code {
+    private bool _isProcessing;
+    private bool _isFormValid;
+    private MudForm _form;
+
+    // Use a model with data annotations for validation
+    private class RegistrationInfo
+    {
+        [Required]
+        public string FullName { get; set; }
+
+        [Required]
+        [EmailAddress]
+        public string Email { get; set; }
+
+        [Required]
+        [MinLength(8, ErrorMessage = "Password must be at least 8 characters long.")]
+        public string Password { get; set; }
+
+        [Required]
+        [Compare(nameof(Password), ErrorMessage = "Passwords do not match.")]
+        public string ConfirmPassword { get; set; }
+    }
+    private readonly RegistrationInfo _regInfo = new();
+
+    // Password visibility logic
+    private bool _isPasswordVisible;
+    private InputType _passwordInputType = InputType.Password;
+    private string _passwordVisibilityIcon = Icons.Material.Filled.VisibilityOff;
+
+    private void TogglePasswordVisibility()
+    {
+        _isPasswordVisible = !_isPasswordVisible;
+        _passwordInputType = _isPasswordVisible ? InputType.Text : InputType.Password;
+        _passwordVisibilityIcon = _isPasswordVisible ? Icons.Material.Filled.Visibility : Icons.Material.Filled.VisibilityOff;
+    }
+
+    // Confirm password visibility logic
+    private bool _isConfirmPasswordVisible;
+    private InputType _confirmPasswordInputType = InputType.Password;
+    private string _confirmPasswordVisibilityIcon = Icons.Material.Filled.VisibilityOff;
+
+    private void ToggleConfirmPasswordVisibility()
+    {
+        _isConfirmPasswordVisible = !_isConfirmPasswordVisible;
+        _confirmPasswordInputType = _isConfirmPasswordVisible ? InputType.Text : InputType.Password;
+        _confirmPasswordVisibilityIcon = _isConfirmPasswordVisible ? Icons.Material.Filled.Visibility : Icons.Material.Filled.VisibilityOff;
+    }
+
+    private async Task SubmitAsync()
+    {
+        await _form.Validate();
+        if (!_isFormValid) return;
+
+        _isProcessing = true;
+        await Task.Delay(2000); // Simulate API call for registration
+        // Add your user registration logic here
+        _isProcessing = false;
+    }
+}

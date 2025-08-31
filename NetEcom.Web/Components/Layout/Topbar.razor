@@ -1,0 +1,79 @@
+﻿@rendermode InteractiveServer
+
+
+<MudAppBar Elevation="0" Fixed="true" Class="border-b border-slate-900/10 bg-white/80 backdrop-blur-md">
+    <div class="flex items-center gap-4">
+        <MudIconButton Icon="@Icons.Material.Filled.Menu" Color="Color.Inherit" Edge="Edge.Start" OnClick="@(() => OnSidebarDrawerToggle.InvokeAsync())" Class="text-gray-700" />
+        <MudText Typo="Typo.h6" Class="hidden font-bold text-sky-600 sm:block">My App</MudText>
+    </div>
+
+    <MudSpacer />
+
+
+    <div class="mx-4 max-w-md flex-grow">
+        <MudTextField T="string"
+                      @bind-Value="_searchText"
+                      Placeholder="Search..."
+                      Variant="Variant.Outlined"
+                      Adornment="Adornment.Start"
+                      AdornmentIcon="@Icons.Material.Filled.Search"
+                      AdornmentColor="Color.Inherit"
+                      Class="topbar-search"
+                      Dense="true" />
+    </div>
+    <MudSpacer />
+
+
+    <div class="flex items-center gap-3">
+        <MudBadge Content="4" Color="Color.Error" Overlap="true">
+            <MudIconButton Icon="@Icons.Material.Filled.Notifications" Color="Color.Inherit" Class="text-gray-700" />
+        </MudBadge>
+
+        <MudMenu Icon="@Icons.Material.Filled.KeyboardArrowDown"
+                 Color="Color.Inherit"
+                 Dense="true"
+                 Direction="Direction.Right"
+                 OffsetX="true">
+            <ActivatorContent>
+                <div class="flex cursor-pointer items-center gap-3 rounded-lg p-1 transition-colors hover:bg-slate-500/10">
+                    <MudAvatar Color="Color.Primary" Variant="Variant.Outlined" Size="Size.Small">
+                        <MudIcon Icon="@Icons.Material.Filled.Person" />
+                    </MudAvatar>
+                    <div class="hidden flex-col text-right md:flex">
+                        <MudText Typo="Typo.body2" Class="leading-tight font-semibold text-gray-800">John Doe</MudText>
+                    </div>
+                </div>
+            </ActivatorContent>
+            <ChildContent>
+                <MudMenuItem Icon="@Icons.Material.Filled.AccountCircle">Profile</MudMenuItem>
+                <MudMenuItem Icon="@Icons.Material.Filled.Logout">Logout</MudMenuItem>
+            </ChildContent>
+        </MudMenu>
+    </div>
+
+</MudAppBar>
+
+
+<style>
+    .topbar-search.mud-input-control > .mud-input-control-input-container > div.mud-input-outlined {
+        border-radius: 12px;
+        background-color: rgba(241, 245, 249, 1); /* Tailwind slate-100 */
+    }
+
+    .topbar-search .mud-input-outlined fieldset {
+        border-color: transparent !important;
+    }
+
+    .topbar-search:hover .mud-input-outlined fieldset {
+        border-color: rgba(14, 165, 233, 0.5) !important; /* Tailwind sky-500 */
+    }
+</style>
+
+
+@code {
+
+    [Parameter]
+    public EventCallback OnSidebarDrawerToggle { get; set; }
+
+    private string _searchText = "";
+}

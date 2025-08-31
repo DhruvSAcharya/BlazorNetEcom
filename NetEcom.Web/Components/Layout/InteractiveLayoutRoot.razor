@@ -1,0 +1,26 @@
+﻿@rendermode InteractiveServer
+
+@* The providers are now INSIDE the interactive root, along with the components that need them *@
+<MudDialogProvider />
+<MudThemeProvider />
+<MudSnackbarProvider />
+<MudPopoverProvider />
+
+@* This component now owns the Topbar and the Sidebar's state *@
+<Topbar OnSidebarDrawerToggle="ToggleSidebar" />
+
+<MudDrawer @bind-Open="_isSidebarOpen"
+           Elevation="1"
+           Variant="DrawerVariant.Persistent"
+           DrawerClipMode="DrawerClipMode.Always">
+    <Sidebar />
+</MudDrawer>
+
+@code {
+    private bool _isSidebarOpen = true;
+
+    void ToggleSidebar()
+    {
+        _isSidebarOpen = !_isSidebarOpen;
+    }
+}

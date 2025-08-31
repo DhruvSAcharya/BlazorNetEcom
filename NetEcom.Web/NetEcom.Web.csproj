@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\NetEcom.ServiceDefaults\NetEcom.ServiceDefaults.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Aspire.StackExchange.Redis.OutputCaching" Version="9.4.1" />
+    <PackageReference Include="MudBlazor" Version="8.11.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Components\Pages\Dashboard\" />
+    <Folder Include="Components\Pages\Collections\" />
+    <Folder Include="Components\Pages\Inventory\" />
+    <Folder Include="Components\Pages\Customers\" />
+    <Folder Include="Components\Pages\Analytics\" />
+    <Folder Include="Components\Pages\Discounts\" />
+    <Folder Include="Components\Pages\Settings\" />
+    <Folder Include="Components\Pages\Vendors\" />
+    <Folder Include="Components\Pages\PurchaseOrders\" />
+    <Folder Include="Components\Pages\Orders\" />
+    <Folder Include="Components\Pages\Products\" />
+  </ItemGroup>
+
+</Project>

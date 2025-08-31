@@ -1,0 +1,70 @@
+﻿@rendermode InteractiveServer
+
+<div class="d-flex flex-column min-h-100">
+
+    <MudDivider />
+    <div class="flex-grow overflow-y-auto">
+        <MudNavMenu Class="pa-2 modern-sidebar">
+            <MudListSubheader Class="pt-4 font-bold text-slate-500">Store</MudListSubheader>
+            <MudNavLink Href="/dashboard" Match="NavLinkMatch.All" Icon="@Icons.Material.Filled.Dashboard">Dashboard</MudNavLink>
+            <MudNavLink Href="/products" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.ShoppingBag">Products</MudNavLink>
+            <MudNavLink Href="/orders" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.ReceiptLong">Orders</MudNavLink>
+            <MudNavLink Href="/collections" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.Style">Collections</MudNavLink>
+            <MudNavLink Href="/discounts" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.LocalOffer">Discounts</MudNavLink>
+
+            <MudListSubheader Class="pt-4 font-bold text-slate-500">Logistics</MudListSubheader>
+            <MudNavLink Href="/inventory" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.Inventory">Inventory</MudNavLink>
+            <MudNavLink Href="/purchase-orders" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.LocalShipping">Purchase Orders</MudNavLink>
+
+            <MudListSubheader Class="pt-4 font-bold text-slate-500">Relationships</MudListSubheader>
+            <MudNavLink Href="/customers" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.People">Customers</MudNavLink>
+            <MudNavLink Href="/vendors" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.GroupWork">Vendors</MudNavLink>
+
+            <MudListSubheader Class="pt-4 font-bold text-slate-500">Business</MudListSubheader>
+            <MudNavLink Href="/analytics" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.BarChart">Analytics</MudNavLink>
+            <MudNavLink Href="/settings" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.Settings">Settings</MudNavLink>
+        </MudNavMenu>
+    </div>
+    <MudDivider />
+    <div class="pa-4">
+        <MudText Typo="Typo.caption">© @DateTime.Now.Year MyApp Inc.</MudText>
+    </div>
+
+</div>
+
+
+<style>
+    .modern-sidebar .mud-nav-link {
+        border-radius: 8px;
+        margin: 4px 0;
+        padding: 8px 16px;
+        color: #475569; /* slate-600 */
+        font-weight: 500;
+        transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+    }
+
+        .modern-sidebar .mud-nav-link:hover {
+            background-color: #f1f5f9; /* slate-100 */
+        }
+
+        /* This is the key style for the active link */
+        .modern-sidebar .mud-nav-link.active {
+            background-color: #e0f2fe; /* sky-100 */
+            color: #0284c7; /* sky-600 */
+            font-weight: 600;
+        }
+
+            /* Style the icon color for the active link */
+            .modern-sidebar .mud-nav-link.active .mud-icon-root {
+                color: #0284c7; /* sky-600 */
+            }
+
+            /* Remove the default left border from MudBlazor */
+            .modern-sidebar .mud-nav-link.active:before {
+                content: none;
+            }
+</style>
+
+@code {
+
+}

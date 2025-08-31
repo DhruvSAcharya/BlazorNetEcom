@@ -1,0 +1,123 @@
+﻿@page "/login"
+@layout NonAuthLayout
+@using MudBlazor
+@using System.Threading.Tasks
+
+@rendermode InteractiveServer
+
+<div class="w-full max-w-md">
+    <MudCard Elevation="0" Class="rounded-2xl bg-white shadow-xl">
+        <MudCardContent Class="p-8">
+            <div class="mb-4 flex justify-center">
+                <MudIcon Icon="@Icons.Material.Filled.LockOpen" Color="Color.Primary" Size="Size.Large" />
+            </div>
+
+            <MudText Typo="Typo.h5" Align="Align.Center" Class="mb-2 font-bold text-gray-800">Welcome Back</MudText>
+            <MudText Typo="Typo.body1" Align="Align.Center" Class="mb-8 text-gray-600">Sign in to access your account</MudText>
+
+            <MudForm @ref="_form" @bind-IsValid="_isFormValid">
+                <div class="space-y-6">
+                    <MudTextField T="string"
+                                  Label="Email"
+                                  Variant="Variant.Outlined"
+                                  Required="true"
+                                  RequiredError="Email is required."
+                                  @bind-Value="_userInfo.Email"
+                                  For="@(() => _userInfo.Email)"
+                                  Adornment="Adornment.Start"
+                                  AdornmentIcon="@Icons.Material.Filled.Email" />
+
+                    <MudTextField T="string"
+                                  Label="Password"
+                                  Variant="Variant.Outlined"
+                                  Required="true"
+                                  RequiredError="Password is required."
+                                  @bind-Value="_userInfo.Password"
+                                  For="@(() => _userInfo.Password)"
+                                  InputType="_passwordInputType"
+                                  Adornment="Adornment.Start"
+                                  AdornmentIcon="@Icons.Material.Filled.VpnKey"
+                                  AdornmentAriaLabel="Toggle Password Visibility"
+                                  OnAdornmentClick="TogglePasswordVisibility" />
+                </div>
+
+                <div class="mt-4 flex items-center justify-between">
+                    <MudCheckBox T="bool" Label="Remember me" Color="Color.Primary" />
+                    <MudLink Href="#" Typo="Typo.body2">Forgot password?</MudLink>
+                </div>
+
+                @*
+                    --- THEMATICALLY ALIGNED BUTTON ---
+                    - NEW GRADIENT: `from-sky-500 to-rose-400`. This uses more saturated versions of the background colors (`sky-200`, `rose-200`), making it vibrant but harmonious.
+                    - COLORED SHADOW: `shadow-lg shadow-rose-500/40`. We add a semi-transparent shadow using one of the theme colors. This creates a beautiful glow effect.
+                    - HOVER EFFECT: The shadow becomes stronger and the button lifts, creating a premium feel.
+                *@
+                <MudButton ButtonType="ButtonType.Submit"
+                           Variant="Variant.Filled"
+                           Size="Size.Large"
+                           FullWidth="true"
+                           Class="mt-8 transform bg-gradient-to-r from-sky-500 to-rose-400 font-bold tracking-wider text-white shadow-lg shadow-rose-500/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-rose-500/60"
+                           Disabled="@_isProcessing"
+                           OnClick="SubmitAsync">
+                    @if (_isProcessing)
+                    {
+                        <MudProgressCircular Indeterminate="true" Size="Size.Small" />
+                        <span class="ml-2">Please Wait...</span>
+                    }
+                    else
+                    {
+                        <span>SIGN IN</span>
+                    }
+                </MudButton>
+
+                <MudText Typo="Typo.body2" Align="Align.Center" Class="my-6 text-gray-500">Or continue with</MudText>
+
+                <div class="flex justify-center gap-4">
+                    <MudIconButton Icon="@Icons.Custom.Brands.Google" Class="border border-gray-300" />
+                    <MudIconButton Icon="@Icons.Custom.Brands.Microsoft" Class="border border-gray-300" />
+                    <MudIconButton Icon="@Icons.Custom.Brands.GitHub" Class="border border-gray-300" />
+                </div>
+            </MudForm>
+        </MudCardContent>
+    </MudCard>
+
+    <div class="mt-6 text-center">
+        <MudText Typo="Typo.body2" Class="text-gray-700">
+            Don't have an account? <MudLink Href="/register" class="font-semibold">Sign Up Now</MudLink>
+        </MudText>
+    </div>
+</div>
+
+@code {
+    private bool _isProcessing;
+    private bool _isFormValid;
+    private MudForm _form;
+
+    private class UserInfo
+    {
+        public string Email { get; set; }
+        public string Password { get; set; }
+    }
+    private readonly UserInfo _userInfo = new();
+
+    private bool _isPasswordVisible;
+    private InputType _passwordInputType = InputType.Password;
+    private string _passwordVisibilityIcon = Icons.Material.Filled.VisibilityOff;
+
+    private void TogglePasswordVisibility()
+    {
+        _isPasswordVisible = !_isPasswordVisible;
+        _passwordInputType = _isPasswordVisible ? InputType.Text : InputType.Password;
+        _passwordVisibilityIcon = _isPasswordVisible ? Icons.Material.Filled.Visibility : Icons.Material.Filled.VisibilityOff;
+    }
+
+    private async Task SubmitAsync()
+    {
+        await _form.Validate();
+        if (!_isFormValid) return;
+
+        _isProcessing = true;
+        await Task.Delay(2000); // Simulate API call
+        _isProcessing = false;
+    }
+}
